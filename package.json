@@ -1,0 +1,39 @@
+{
+  "name": "open-aso",
+  "version": "0.1.0",
+  "description": "Open-source App Store & Google Play competitor teardown CLI + Claude Code / Cursor / Codex Skill powered by asoapi.dev",
+  "type": "module",
+  "bin": {
+    "open-aso": "./bin/open-aso.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "SKILL.md",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/cli.test.mjs"
+  },
+  "keywords": [
+    "aso",
+    "app-store",
+    "google-play",
+    "mcp",
+    "claude-code",
+    "cursor",
+    "indie-dev",
+    "competitor-analysis",
+    "reviews"
+  ],
+  "author": "Hang Gao <hello@asoapi.dev>",
+  "license": "MIT",
+  "homepage": "https://asoapi.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Weld00/open-aso.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
