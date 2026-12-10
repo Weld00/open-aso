@@ -1,12 +1,12 @@
-# asoapi (`open-aso`)
+# asoapi-cli (`open-aso`)
 
 **One command (or one natural-language prompt in Claude Code / Cursor / Codex) to tear down App Store & Google Play competitors, cluster 1–2★ user pain points, find breakout indie niches, and audit iOS 30/30/100 ASO metadata.**
 
-[![npm version](https://img.shields.io/npm/v/asoapi?color=1D4ED8&label=npm%20asoapi)](https://www.npmjs.com/package/asoapi) [![MIT License](https://img.shields.io/badge/License-MIT-0F172A)](./LICENSE) [![Node 20+](https://img.shields.io/badge/Node-%3E%3D20-0E7490)](./package.json) [![Powered by ASOAPI](https://img.shields.io/badge/Powered%20by-asoapi.dev-1D4ED8)](https://asoapi.dev) [![Daily Briefs](https://img.shields.io/badge/Daily%20Breakouts-GitHub%20Repo-B45309)](https://github.com/Weld00/daily-appstore-breakouts)
+[![npm version](https://img.shields.io/npm/v/asoapi-cli?color=1D4ED8&label=npm%20asoapi-cli)](https://www.npmjs.com/package/asoapi-cli) [![MIT License](https://img.shields.io/badge/License-MIT-0F172A)](./LICENSE) [![Node 20+](https://img.shields.io/badge/Node-%3E%3D20-0E7490)](./package.json) [![Powered by ASOAPI](https://img.shields.io/badge/Powered%20by-asoapi.dev-1D4ED8)](https://asoapi.dev) [![Daily Briefs](https://img.shields.io/badge/Daily%20Breakouts-GitHub%20Repo-B45309)](https://github.com/Weld00/daily-appstore-breakouts)
 
 ---
 
-## Why asoapi (`open-aso`)?
+## Why asoapi-cli (`open-aso`)?
 
 Most ASO tools lock basic competitor research behind **$99–$300/month** SaaS subscriptions and web dashboards your coding agent can't read.
 
@@ -24,16 +24,16 @@ Requires **Node.js >= 20** (zero npm dependencies):
 
 ```bash
 # 1. Claim 100 free non-expiring credits & install the Agent Skill
-npx asoapi init --install-skills
+npx asoapi-cli init --install-skills
 
 # 2. Tear down any competitor by App ID or name
-npx asoapi teardown 389801252 --country us
+npx asoapi-cli teardown 389801252 --country us
 
 # 3. Hunt rising low-rating apps in Top Grossing
-npx asoapi hunt --country us --genre health-fitness --limit 5
+npx asoapi-cli hunt --country us --genre health-fitness --limit 5
 
 # 4. Clean & pack your iOS 100-char keyword field
-npx asoapi optimize \
+npx asoapi-cli optimize \
   --title "HabitFlow" \
   --subtitle "Daily Streak Tracker" \
   --keywords "habit, habits, tracker, daily, routine, free, app"
@@ -43,7 +43,7 @@ npx asoapi optimize \
 
 ## Use via Natural Language in Claude Code, Cursor & Codex
 
-Once initialized (`npx asoapi init --install-skills` or connecting `https://asoapi.dev/mcp` in `.cursor/mcp.json`), just ask your agent:
+Once initialized (`npx asoapi-cli init --install-skills` or connecting `https://asoapi.dev/mcp` in `.cursor/mcp.json`), just ask your agent:
 
 - *"Run an open-aso teardown on `AnkiMobile` in the US App Store and tell me what 1–2 star users hate most."*
 - *"Hunt the US Health & Fitness Top Grossing chart for apps under 1 year old with fewer than 5,000 ratings, and cluster their review complaints."*
@@ -55,7 +55,7 @@ Want daily examples before running your own? Browse **[daily-appstore-breakouts]
 
 ## Transparent Credits (No Subscription Trap)
 
-- **Free starter (`npx asoapi init`)**: **100 non-expiring credits** — enough for ~10 full competitor teardowns (`~7 cr` each) right out of the box.
+- **Free starter (`npx asoapi-cli init`)**: **100 non-expiring credits** — enough for ~10 full competitor teardowns (`~7 cr` each) right out of the box.
 - **Indie Pack (`$12` one-time)**: **2,000 non-expiring credits** (~280 full teardowns) when you want to scale across 20 App Store countries + Google Play. No monthly subscription required.
 
 ---

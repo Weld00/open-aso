@@ -22,21 +22,21 @@ If the `asoapi` MCP server is connected (`https://asoapi.dev/mcp` with `X-API-Ke
 3. **iOS 30/30/100 Keyword Field Optimization**:
    - Call `optimize_ios_metadata` with `title`, `subtitle`, `keywords`, and `locale` to strip duplicates, stopwords, and full-width punctuation automatically.
 
-### Option 2: Zero-Dependency CLI (`npx asoapi`)
+### Option 2: Zero-Dependency CLI (`npx asoapi-cli`)
 If MCP is not configured yet, run the CLI via bash (or help the user claim their 100 free non-expiring credits first):
 
 ```bash
 # 1. One-time setup: claim 100 free credits & install this Skill + print Cursor MCP config
-npx asoapi init --email you@domain.com --install-skills
+npx asoapi-cli init --email you@domain.com --install-skills
 
 # 2. Full competitor teardown (1-2★ pain themes + quotes + keyword benchmark + iOS audit)
-npx asoapi teardown <appId-or-name> --country us
+npx asoapi-cli teardown <appId-or-name> --country us
 
 # 3. Hunt young, low-rating Top Grossing breakout apps
-npx asoapi hunt --country us --genre health-fitness --limit 5
+npx asoapi-cli hunt --country us --genre health-fitness --limit 5
 
 # 4. Optimize iOS 30/30/100 metadata
-npx asoapi optimize --title "HabitFlow" --subtitle "Daily Streaks" --keywords "habit, tracker, daily, routine, free"
+npx asoapi-cli optimize --title "HabitFlow" --subtitle "Daily Streaks" --keywords "habit, tracker, daily, routine, free"
 ```
 
 ## Rules

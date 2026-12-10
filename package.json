@@ -1,11 +1,12 @@
 {
-  "name": "asoapi",
+  "name": "asoapi-cli",
   "version": "0.1.0",
   "description": "Open-source App Store & Google Play competitor teardown CLI + Claude Code / Cursor / Codex Skill powered by asoapi.dev",
   "type": "module",
   "bin": {
-    "asoapi": "./bin/open-aso.mjs",
-    "open-aso": "./bin/open-aso.mjs"
+    "asoapi-cli": "bin/open-aso.mjs",
+    "asoapi": "bin/open-aso.mjs",
+    "open-aso": "bin/open-aso.mjs"
   },
   "publishConfig": {
     "access": "public"
@@ -39,7 +40,7 @@
   "homepage": "https://asoapi.dev",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Weld00/open-aso.git"
+    "url": "git+https://github.com/Weld00/open-aso.git"
   },
   "engines": {
     "node": ">=20.0.0"

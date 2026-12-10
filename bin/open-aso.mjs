@@ -24,20 +24,20 @@ const ROOT = path.resolve(__dirname, '..');
 const VERSION = '0.1.0';
 
 function printHelp() {
-  console.log(`asoapi v${VERSION} (open-aso) — App Store & Google Play competitor teardown CLI + Agent Skill
+  console.log(`asoapi-cli v${VERSION} — App Store & Google Play competitor teardown CLI + Agent Skill
 
 USAGE:
-  asoapi init [--email you@domain.com] [--key aso_live_...] [--install-skills]
-  asoapi teardown <appId-or-name> [--country us] [--store apple|google_play] [--out report.md]
-  asoapi hunt [--country us] [--genre all|health-fitness|productivity|...] [--limit 5] [--no-pain] [--out hunt.md]
-  asoapi optimize --title "App Name" [--subtitle "Sub"] --keywords "k1, k2, k3" [--locale en-US]
-  asoapi usage
+  asoapi-cli init [--email you@domain.com] [--key aso_live_...] [--install-skills]
+  asoapi-cli teardown <appId-or-name> [--country us] [--store apple|google_play] [--out report.md]
+  asoapi-cli hunt [--country us] [--genre all|health-fitness|productivity|...] [--limit 5] [--no-pain] [--out hunt.md]
+  asoapi-cli optimize --title "App Name" [--subtitle "Sub"] --keywords "k1, k2, k3" [--locale en-US]
+  asoapi-cli usage
 
 EXAMPLES:
-  npx asoapi init --install-skills
-  npx asoapi teardown 389801252 --country us
-  npx asoapi hunt --country us --genre health-fitness --limit 5
-  npx asoapi optimize --title "HabitFlow" --subtitle "Daily Streaks" --keywords "habit, tracker, daily, free, app"
+  npx asoapi-cli init --install-skills
+  npx asoapi-cli teardown 389801252 --country us
+  npx asoapi-cli hunt --country us --genre health-fitness --limit 5
+  npx asoapi-cli optimize --title "HabitFlow" --subtitle "Daily Streaks" --keywords "habit, tracker, daily, free, app"
 
 Docs & MCP: ${DEFAULT_BASE_URL}/mcp`);
 }
@@ -104,7 +104,7 @@ async function cmdInit(flags) {
     console.log('\nInstalled Agent Skill to:');
     for (const line of installedSkills) console.log(`  - ${line}`);
   } else {
-    console.log('\nTip: run `npx asoapi init --install-skills` to install SKILL.md into ~/.claude/skills and ~/.agents/skills.');
+    console.log('\nTip: run `npx asoapi-cli init --install-skills` to install SKILL.md into ~/.claude/skills and ~/.agents/skills.');
   }
 
   console.log(`\nCursor / Claude Code Remote MCP config (.cursor/mcp.json):
@@ -122,11 +122,11 @@ async function cmdInit(flags) {
 
 async function cmdTeardown(target, flags) {
   if (!target) {
-    throw new Error('Missing app ID or search query. Example: npx asoapi teardown 389801252 --country us');
+    throw new Error('Missing app ID or search query. Example: npx asoapi-cli teardown 389801252 --country us');
   }
   const apiKey = resolveApiKey(flags.key);
   if (!apiKey) {
-    throw new Error('No ASOAPI key found. Run `npx asoapi init` first to claim 100 free credits.');
+    throw new Error('No ASOAPI key found. Run `npx asoapi-cli init` first to claim 100 free credits.');
   }
 
   const country = String(flags.country || 'us').toLowerCase();
@@ -216,7 +216,7 @@ async function cmdTeardown(target, flags) {
 async function cmdHunt(flags) {
   const apiKey = resolveApiKey(flags.key);
   if (!apiKey) {
-    throw new Error('No ASOAPI key found. Run `npx asoapi init` first to claim 100 free credits.');
+    throw new Error('No ASOAPI key found. Run `npx asoapi-cli init` first to claim 100 free credits.');
   }
   const country = String(flags.country || 'us').toLowerCase();
   const genre = String(flags.genre || 'all').toLowerCase();
@@ -267,14 +267,14 @@ async function cmdHunt(flags) {
 async function cmdOptimize(flags) {
   const apiKey = resolveApiKey(flags.key);
   if (!apiKey) {
-    throw new Error('No ASOAPI key found. Run `npx asoapi init` first to claim 100 free credits.');
+    throw new Error('No ASOAPI key found. Run `npx asoapi-cli init` first to claim 100 free credits.');
   }
   const title = String(flags.title || '').trim();
   const subtitle = String(flags.subtitle || '').trim();
   const keywords = String(flags.keywords || '').trim();
   const locale = String(flags.locale || 'en-US').trim();
   if (!title || !keywords) {
-    throw new Error('Missing --title or --keywords. Example: npx asoapi optimize --title "HabitFlow" --keywords "habit, tracker, daily"');
+    throw new Error('Missing --title or --keywords. Example: npx asoapi-cli optimize --title "HabitFlow" --keywords "habit, tracker, daily"');
   }
 
   const res = await apiRequest('/v1/aso/optimize-metadata', {
@@ -302,7 +302,7 @@ async function cmdOptimize(flags) {
 async function cmdUsage(flags) {
   const apiKey = resolveApiKey(flags.key);
   if (!apiKey) {
-    throw new Error('No ASOAPI key found. Run `npx asoapi init` first to claim 100 free credits.');
+    throw new Error('No ASOAPI key found. Run `npx asoapi-cli init` first to claim 100 free credits.');
   }
   const res = await apiRequest('/v1/account/usage', { apiKey });
   const a = res?.account || {};
@@ -314,7 +314,7 @@ async function cmdUsage(flags) {
 async function main() {
   const parsed = parseCliArgs(process.argv.slice(2));
   if (parsed.flags.version) {
-    console.log(`asoapi v${VERSION}`);
+    console.log(`asoapi-cli v${VERSION}`);
     return;
   }
   if (parsed.flags.help || !parsed.command) {
@@ -339,7 +339,7 @@ async function main() {
       await cmdUsage(parsed.flags);
       break;
     default:
-      throw new Error(`Unknown command "${parsed.command}". Run \`npx asoapi --help\` for usage.`);
+      throw new Error(`Unknown command "${parsed.command}". Run \`npx asoapi-cli --help\` for usage.`);
   }
 }
 
