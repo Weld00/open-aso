@@ -138,9 +138,9 @@ describe('open-aso CLI & formatters', () => {
   it('prints CLI help and version cleanly', () => {
     const binPath = path.resolve(import.meta.dirname, '..', 'bin', 'open-aso.mjs');
     const helpOut = execFileSync(process.execPath, [binPath, '--help'], { encoding: 'utf8' });
-    assert.ok(helpOut.includes('open-aso v0.1.0'));
+    assert.ok(helpOut.includes('asoapi v0.1.0'));
     assert.ok(helpOut.includes('teardown'));
     const verOut = execFileSync(process.execPath, [binPath, '--version'], { encoding: 'utf8' });
-    assert.equal(verOut.trim(), 'open-aso v0.1.0');
+    assert.equal(verOut.trim(), 'asoapi v0.1.0');
   });
 });
