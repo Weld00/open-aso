@@ -1,5 +1,7 @@
 # asoapi-cli (`open-aso`)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-weld00-open-aso-ca78ca40/badge.svg)](https://www.tensorblock.co/mcp/servers/github-weld00-open-aso-ca78ca40)
+
 **One command (or one natural-language prompt in Claude Code / Cursor / Codex) to tear down App Store & Google Play competitors, cluster 1–2★ user pain points, find breakout indie niches, and audit iOS 30/30/100 ASO metadata.**
 
 [![npm version](https://img.shields.io/npm/v/asoapi-cli?color=1D4ED8&label=npm%20asoapi-cli)](https://www.npmjs.com/package/asoapi-cli) [![MIT License](https://img.shields.io/badge/License-MIT-0F172A)](./LICENSE) [![Node 20+](https://img.shields.io/badge/Node-%3E%3D20-0E7490)](./package.json) [![Powered by ASOAPI](https://img.shields.io/badge/Powered%20by-asoapi.dev-1D4ED8)](https://asoapi.dev) [![Daily Briefs](https://img.shields.io/badge/Daily%20Breakouts-GitHub%20Repo-B45309)](https://github.com/Weld00/daily-appstore-breakouts)
